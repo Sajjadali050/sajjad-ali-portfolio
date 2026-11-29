@@ -61,7 +61,6 @@ function computeGridCells(count: number, width: number, height: number, fov: num
   const viewW = viewH * aspect;
   const cols = aspect < 0.8 ? 2 : 3;
   const rows = Math.ceil(count / cols);
-  // Reserve only as much room as the heading really needs (about 250px from the top), so the cards can grow.
   const topFrac = Math.min(0.42, Math.max(0.27, 250 / Math.max(height, 1)));
   const topReserved = viewH * topFrac;
   const availH = viewH - topReserved - viewH * 0.02;
@@ -90,6 +89,199 @@ function computeGridCells(count: number, width: number, height: number, fov: num
 
 const ASPECT_16_9 = 16 / 9;
 
+/* ───────────── Custom Crimson Glass Card + Vector Chart Generator ───────────── */
+function drawRoundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function drawCardDiagram(ctx: CanvasRenderingContext2D, idx: number) {
+  const cx = 1010;
+  const cy = 265;
+  ctx.save();
+
+  if (idx === 0 || idx === 2 || idx === 3) {
+    // Rising Bar + Trend Line Chart (Material Flow / PO Financial Growth)
+    const bars = idx === 3 ? [65, 95, 82, 130, 155, 195, 235] : [75, 110, 95, 145, 130, 180, 210];
+    const startX = 835;
+    const baseY = 395;
+    bars.forEach((h, i) => {
+      const bx = startX + i * 48;
+      ctx.fillStyle = i >= 5 ? 'rgba(239, 68, 68, 0.55)' : 'rgba(255, 255, 255, 0.14)';
+      drawRoundRect(ctx, bx, baseY - h, 14, h, 7);
+      ctx.fill();
+    });
+    // Trend line
+    ctx.beginPath();
+    bars.forEach((h, i) => {
+      const lx = startX + i * 48 + 7;
+      const ly = baseY - h - 22;
+      if (i === 0) ctx.moveTo(lx, ly);
+      else ctx.lineTo(lx, ly);
+    });
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  } else if (idx === 1) {
+    // Sine Wave Flow Diagram (PR -> RFQ -> PO Supply Chain Waves)
+    for (let w = 0; w < 5; w++) {
+      ctx.beginPath();
+      for (let x = 0; x <= 320; x += 8) {
+        const px = 840 + x;
+        const py = 185 + w * 46 + Math.sin(x * 0.022 + w * 0.6) * 20;
+        if (x === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = w === 2 ? 'rgba(239, 68, 68, 0.7)' : 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = w === 2 ? 3.5 : 2;
+      ctx.stroke();
+    }
+  } else if (idx === 4) {
+    // Vendor Bid Comparison Matrix (3 Supplier Bars + Lowest Cost Highlight)
+    const rows = [
+      { label: 'V-A', w: 290, active: false },
+      { label: 'V-B', w: 225, active: true },
+      { label: 'V-C', w: 315, active: false },
+    ];
+    rows.forEach((row, i) => {
+      const ry = 175 + i * 74;
+      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      drawRoundRect(ctx, 845, ry, 325, 34, 17);
+      ctx.fill();
+
+      ctx.fillStyle = row.active ? '#ef4444' : 'rgba(255,255,255,0.22)';
+      drawRoundRect(ctx, 845, ry, row.w, 34, 17);
+      ctx.fill();
+    });
+  } else {
+    // Concentric Hexagon Radar (ISO Document Control System)
+    const radii = [165, 125, 85, 45];
+    radii.forEach((r, level) => {
+      ctx.beginPath();
+      for (let s = 0; s < 6; s++) {
+        const ang = (Math.PI / 3) * s - Math.PI / 2;
+        const px = cx + r * Math.cos(ang);
+        const py = cy + r * Math.sin(ang);
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = level === 1 ? 'rgba(239, 68, 68, 0.65)' : 'rgba(255, 255, 255, 0.18)';
+      ctx.lineWidth = level === 1 ? 3 : 2;
+      ctx.stroke();
+    });
+    // Spokes
+    for (let s = 0; s < 6; s++) {
+      const ang = (Math.PI / 3) * s - Math.PI / 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + 165 * Math.cos(ang), cy + 165 * Math.sin(ang));
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
+function createProjectCardCanvas(proj: Project, idx: number): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1280;
+  canvas.height = 720;
+  const ctx = canvas.getContext('2d')!;
+
+  // 1. Dark obsidian base
+  ctx.fillStyle = '#0c080a';
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // 2. Crimson ambient radial glow (top-right)
+  const grad = ctx.createRadialGradient(1020, 140, 40, 950, 200, 780);
+  grad.addColorStop(0, 'rgba(185, 24, 38, 0.48)');
+  grad.addColorStop(0.55, 'rgba(95, 12, 20, 0.22)');
+  grad.addColorStop(1, 'rgba(12, 8, 10, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // 3. Subtle grid texture
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < 1280; x += 64) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, 720);
+    ctx.stroke();
+  }
+  for (let y = 0; y < 720; y += 64) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(1280, y);
+    ctx.stroke();
+  }
+
+  // 4. Right-side custom vector chart/diagram
+  drawCardDiagram(ctx, idx);
+
+  // 5. Top-left index number ("01", "02"...) + red bar
+  const numStr = String(idx + 1).padStart(2, '0');
+  ctx.fillStyle = '#ef4444';
+  ctx.font = '800 34px Inter, system-ui, sans-serif';
+  ctx.fillText(numStr, 68, 96);
+  drawRoundRect(ctx, 68, 112, 46, 6, 3);
+  ctx.fill();
+
+  // 6. Project Title & Subtitle
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 56px Inter, system-ui, sans-serif';
+  const titleText = proj.title.length > 26 ? proj.title.slice(0, 25) + '…' : proj.title;
+  ctx.fillText(titleText, 68, 495);
+
+  ctx.fillStyle = '#9ca3af';
+  ctx.font = '500 28px Inter, system-ui, sans-serif';
+  ctx.fillText(proj.subtitle, 68, 546);
+
+  // 7. Bottom Tags Pills
+  let tagX = 68;
+  const tags = (proj.tags || [proj.category]).slice(0, 3);
+  ctx.font = '700 21px Inter, system-ui, sans-serif';
+  tags.forEach((tag) => {
+    const tw = ctx.measureText(tag).width + 44;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+    drawRoundRect(ctx, tagX, 594, tw, 52, 26);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#e5e7eb';
+    ctx.fillText(tag, tagX + 22, 627);
+    tagX += tw + 14;
+  });
+
+  // 8. Bottom-right Crimson "Open ↗" Pill Button
+  const btnW = 165;
+  const btnH = 54;
+  const btnX = 1280 - 68 - btnW;
+  const btnY = 593;
+  ctx.fillStyle = '#dc2626';
+  drawRoundRect(ctx, btnX, btnY, btnW, btnH, 27);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 23px Inter, system-ui, sans-serif';
+  ctx.fillText('Open ↗', btnX + 38, btnY + 35);
+
+  return canvas;
+}
+
 const VERT_SHADER = `
   varying vec2 vUv;
   void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
@@ -113,11 +305,9 @@ const FRAG_SHADER = `
     if (mask < 0.01) discard;
     vec3 tex = texture2D(map, uv * uvScale + uvOffset).rgb;
     vec3 col = mix(vec3(0.05, 0.035, 0.045), tex, uReady);
-    col *= 0.82 + 0.28 * uHover;
-    // soft glass reflections
-    col += vec3(1.0) * 0.07 * smoothstep(0.55, 1.0, uv.y) * (1.0 - uv.x * 0.6);
-    col += vec3(1.0, 0.12, 0.2) * 0.18 * uHover * smoothstep(0.45, 0.0, uv.y);
-    // liquid glass rim
+    col *= 0.88 + 0.22 * uHover;
+    col += vec3(1.0) * 0.05 * smoothstep(0.55, 1.0, uv.y) * (1.0 - uv.x * 0.6);
+    col += vec3(1.0, 0.12, 0.2) * 0.16 * uHover * smoothstep(0.45, 0.0, uv.y);
     float rim = smoothstep(-0.022, -0.004, d);
     vec3 rimCol = mix(vec3(0.75, 0.75, 0.8), vec3(1.0, 0.3, 0.38), uHover);
     col = mix(col, rimCol, rim * (0.35 + 0.35 * uHover));
@@ -125,83 +315,15 @@ const FRAG_SHADER = `
   }
 `;
 
-function getThumbnails(p: Project): string[] {
-  if (!p.poster) return [];
-  const m = p.poster.match(/^(.*)-1\.(jpg|jpeg|png|webp)$/i);
-  return m ? [1, 2, 3].map((n) => `${m[1]}-${n}.${m[2]}`) : [p.poster];
-}
-
-function shouldPlayVideo(inView: boolean, farPast: boolean, active: boolean, isSectionVisible: boolean) {
-  return isSectionVisible && (active ? !farPast : inView);
-}
-
-function ProjectVideoFallback({ project }: { project: Project }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [ready, setReady] = useState(false);
-
+function ProjectCardFallback({ project, idx }: { project: Project; idx: number }) {
+  const [dataUrl, setDataUrl] = useState<string>('');
   useEffect(() => {
-    const el = ref.current;
-    const v = videoRef.current;
-    if (!el || !v || !project.videoUrl) return;
-
-    let inView = false;
-    let failed = false;
-    const tryPlay = () => {
-      if (!inView || failed || document.hidden) return;
-      v.preload = 'auto';
-      v.muted = true;
-      v.play().catch(() => { });
-    };
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry?.isIntersecting ?? false;
-        if (inView) tryPlay();
-        else v.pause();
-      },
-      { rootMargin: '250px' }
-    );
-    io.observe(el);
-
-    const onVis = () => {
-      if (document.hidden) v.pause();
-      else tryPlay();
-    };
-    const onErr = () => {
-      failed = true;
-      setReady(false);
-    };
-
-    v.addEventListener('error', onErr);
-    document.addEventListener('visibilitychange', onVis);
-    document.addEventListener('pointerdown', tryPlay);
-
-    return () => {
-      io.disconnect();
-      v.pause();
-      v.removeEventListener('error', onErr);
-      document.removeEventListener('visibilitychange', onVis);
-      document.removeEventListener('pointerdown', tryPlay);
-    };
-  }, [project.videoUrl]);
+    setDataUrl(createProjectCardCanvas(project, idx).toDataURL('image/png'));
+  }, [project, idx]);
 
   return (
-    <div ref={ref} className="project-video-fallback" data-video-ready={ready}>
-      <img src={project.poster} alt="" loading="lazy" />
-      {project.videoUrl && (
-        <video
-          ref={videoRef}
-          src={encodeURI(project.videoUrl)}
-          poster={project.poster}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onPlaying={() => setReady(true)}
-          aria-label={project.title}
-        />
-      )}
+    <div className="aspect-video w-full overflow-hidden bg-[#0c080a]">
+      {dataUrl && <img src={dataUrl} alt={project.title} className="w-full h-full object-cover" loading="lazy" />}
     </div>
   );
 }
@@ -211,7 +333,7 @@ function useScrollReveal(containerRef: React.RefObject<HTMLElement | null>, sele
     const el = containerRef.current;
     if (!el) return;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let cleanup = () => { };
+    let cleanup = () => {};
 
     const setup = () => {
       cleanup();
@@ -326,24 +448,14 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     };
 
     const cardGeom = new THREE.PlaneGeometry(ASPECT_16_9, 1, 24, 14);
-    const texLoader = new THREE.TextureLoader();
-    const fallbackTex = new THREE.DataTexture(new Uint8Array([10, 8, 10, 255]), 1, 1);
-    fallbackTex.needsUpdate = true;
-
-    const fitUv = (mat: THREE.ShaderMaterial, w: number, h: number) => {
-      const r = w / h;
-      if (r > ASPECT_16_9) {
-        const s = ASPECT_16_9 / r;
-        mat.uniforms.uvScale.value.set(s, 1);
-        mat.uniforms.uvOffset.value.set((1 - s) / 2, 0);
-      } else {
-        const s = r / ASPECT_16_9;
-        mat.uniforms.uvScale.value.set(1, s);
-        mat.uniforms.uvOffset.value.set(0, (1 - s) / 2);
-      }
-    };
 
     const cards = PORTFOLIO_PROJECTS.map((proj, idx) => {
+      const cardCanvas = createProjectCardCanvas(proj, idx);
+      const cardTex = new THREE.CanvasTexture(cardCanvas);
+      cardTex.colorSpace = THREE.SRGBColorSpace;
+      cardTex.minFilter = THREE.LinearFilter;
+      cardTex.generateMipmaps = false;
+
       const mat = new THREE.ShaderMaterial({
         vertexShader: VERT_SHADER,
         fragmentShader: FRAG_SHADER,
@@ -351,12 +463,12 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         side: THREE.DoubleSide,
         depthWrite: false,
         uniforms: {
-          map: { value: fallbackTex },
+          map: { value: cardTex },
           uvScale: { value: new THREE.Vector2(1, 1) },
           uvOffset: { value: new THREE.Vector2(0, 0) },
           uOpacity: { value: 0 },
           uHover: { value: 0 },
-          uReady: { value: 0 },
+          uReady: { value: 1 },
         },
       });
 
@@ -364,89 +476,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       mesh.userData.index = idx;
       scene.add(mesh);
 
-      const state = {
+      return {
         project: proj,
         mesh,
         mat,
-        thumbs: [] as THREE.Texture[],
-        thumbIdx: 0,
-        video: null as HTMLVideoElement | null,
-        videoTex: null as THREE.VideoTexture | null,
-        playing: false,
+        cardTex,
         hover: 0,
-        failed: false,
-        pending: false,
-        retryAt: 0,
-        farTime: 0,
-        wanted: false,
-        cleanupVideo: () => { },
       };
-
-      getThumbnails(proj).forEach((url, tIdx) => {
-        texLoader.load(url, (tex) => {
-          tex.minFilter = THREE.LinearFilter;
-          tex.generateMipmaps = false;
-          state.thumbs[tIdx] = tex;
-          if (!state.videoTex && tIdx === 0) {
-            mat.uniforms.map.value = tex;
-            fitUv(mat, tex.image.width, tex.image.height);
-            mat.uniforms.uReady.value = 1;
-          }
-        });
-      });
-
-      if (proj.videoUrl) {
-        const video = document.createElement('video');
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.autoplay = false;
-        video.preload = 'metadata';
-        video.setAttribute('playsinline', '');
-        video.setAttribute('muted', '');
-        video.src = encodeURI(proj.videoUrl);
-
-        const onData = () => {
-          if (state.failed || state.videoTex) return;
-          const vt = new THREE.VideoTexture(video);
-          vt.minFilter = THREE.LinearFilter;
-          vt.generateMipmaps = false;
-          state.videoTex = vt;
-          fitUv(mat, video.videoWidth || 16, video.videoHeight || 9);
-        };
-
-        const onPlay = () => {
-          if (!state.videoTex) onData();
-          if (state.videoTex) {
-            mat.uniforms.map.value = state.videoTex;
-            mat.uniforms.uReady.value = 1;
-          }
-          state.playing = true;
-        };
-
-        const onError = () => {
-          state.failed = true;
-          state.playing = false;
-          state.pending = false;
-          if (state.thumbs[0]) {
-            mat.uniforms.map.value = state.thumbs[0];
-            fitUv(mat, state.thumbs[0].image.width, state.thumbs[0].image.height);
-          }
-        };
-
-        video.addEventListener('loadeddata', onData);
-        video.addEventListener('playing', onPlay);
-        video.addEventListener('error', onError);
-
-        state.cleanupVideo = () => {
-          video.removeEventListener('loadeddata', onData);
-          video.removeEventListener('playing', onPlay);
-          video.removeEventListener('error', onError);
-        };
-        state.video = video;
-      }
-
-      return state;
     });
 
     let viewW = 1;
@@ -468,8 +504,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     let scrollTarget = 0;
     let scrollCurrent = 0;
     let isSectionIntersecting = false;
-    // Declared before any handler that references it (was declared later in the original).
-    let frustumCheckTimer = 0;
 
     const onScroll = () => {
       const rect = container.getBoundingClientRect();
@@ -480,60 +514,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    const stopAllVideos = () => {
-      cards.forEach((c) => {
-        c.wanted = false;
-        c.video?.pause();
-        c.playing = false;
-      });
-    };
-
     const io = new IntersectionObserver(
       ([entry]) => {
         isSectionIntersecting = entry.isIntersecting;
-        if (!isSectionIntersecting) stopAllVideos();
       },
       { rootMargin: '250px' }
     );
     io.observe(canvasWrap);
-
-    const playVideo = (c: (typeof cards)[0], now: number) => {
-      if (!c.video || c.failed || c.pending || c.playing || !c.wanted || now < c.retryAt || document.hidden) return;
-      c.pending = true;
-      c.video.muted = true;
-      c.video.preload = 'auto';
-      c.video
-        .play()
-        .then(() => {
-          c.pending = false;
-          if (!c.wanted || document.hidden) {
-            c.video?.pause();
-            c.playing = false;
-          } else {
-            c.playing = true;
-          }
-        })
-        .catch(() => {
-          c.pending = false;
-          c.playing = false;
-          c.retryAt = performance.now() + 3000;
-        });
-    };
-
-    const wakeVideos = () => {
-      cards.forEach((c) => {
-        c.retryAt = 0;
-        playVideo(c, performance.now());
-      });
-    };
-
-    const onVisibilityChange = () => {
-      if (document.hidden) stopAllVideos();
-      else frustumCheckTimer = 0;
-    };
-
-    document.addEventListener('pointerdown', wakeVideos);
-    document.addEventListener('visibilitychange', onVisibilityChange);
 
     const raycaster = new THREE.Raycaster();
     const mouseNdc = new THREE.Vector2(9, 9);
@@ -595,13 +582,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     const ctrlPos = new THREE.Vector3();
     const railEndPos = new THREE.Vector3();
     const tempVec = new THREE.Vector3();
-    const frustum = new THREE.Frustum();
-    const projScreenMatrix = new THREE.Matrix4();
-    const reusableSphere = new THREE.Sphere(); // reused to avoid per-card allocations
 
     let lastTime = performance.now();
     let animId = 0;
-    let cycleTime = 0;
 
     const renderLoop = (timeNow: number) => {
       animId = requestAnimationFrame(renderLoop);
@@ -612,7 +595,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
       scrollCurrent += (scrollTarget - scrollCurrent) * (1 - Math.exp(-7 * dt));
       if (Math.abs(scrollTarget - scrollCurrent) < 1e-5) scrollCurrent = scrollTarget;
-      cycleTime += dt;
 
       if (!gridInfo) return;
 
@@ -663,14 +645,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         c.mesh.scale.multiplyScalar(1 + c.hover * 0.05);
         c.mat.uniforms.uOpacity.value = prog.opacity;
         c.mesh.visible = prog.opacity > 0.001;
-
-        if (!c.videoTex && c.thumbs.length > 1) {
-          const tIdx = Math.floor((cycleTime + idx * 0.7) / 2.4) % 3;
-          if (tIdx !== c.thumbIdx && c.thumbs[tIdx]) {
-            c.thumbIdx = tIdx;
-            c.mat.uniforms.map.value = c.thumbs[tIdx];
-          }
-        }
       });
 
       scene.updateMatrixWorld(true);
@@ -695,31 +669,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         }
       }
 
-      frustumCheckTimer -= dt;
-      if (frustumCheckTimer <= 0) {
-        frustumCheckTimer = 0.25;
-        projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-        frustum.setFromProjectionMatrix(projScreenMatrix);
-
-        cards.forEach((c) => {
-          if (!c.video || c.failed) return;
-          const cardRadius = Math.hypot(ASPECT_16_9, 1) * c.mesh.scale.x * 0.5;
-          reusableSphere.center.copy(c.mesh.position);
-          reusableSphere.radius = cardRadius * 1.4;
-          const inFrustum = c.mat.uniforms.uOpacity.value > 0.01 && frustum.intersectsSphere(reusableSphere);
-          reusableSphere.radius = cardRadius * 2;
-          const tooFar = !frustum.intersectsSphere(reusableSphere) || c.mat.uniforms.uOpacity.value < 0.001;
-          c.farTime = tooFar ? c.farTime + 0.25 : 0;
-          c.wanted = shouldPlayVideo(inFrustum, c.farTime > 1, c.playing || c.pending, isSectionIntersecting);
-          if (c.wanted) {
-            playVideo(c, timeNow);
-          } else if (c.playing || c.pending) {
-            c.video.pause();
-            c.playing = false;
-          }
-        });
-      }
-
       renderer.render(scene, camera);
       canvasWrap.setAttribute('data-scene-ready', '1');
     };
@@ -731,8 +680,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       io.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('pointerdown', wakeVideos);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
       canvasWrap.removeEventListener('pointermove', onPointerMove);
       canvasWrap.removeEventListener('pointerleave', onPointerLeave);
       canvasWrap.removeEventListener('pointerdown', onPointerDown);
@@ -740,17 +687,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
       cards.forEach((c) => {
         c.mat.dispose();
-        c.thumbs.forEach((t) => t?.dispose());
-        c.videoTex?.dispose();
-        c.cleanupVideo();
-        if (c.video) {
-          c.video.pause();
-          c.video.removeAttribute('src');
-          c.video.load();
-        }
+        c.cardTex.dispose();
       });
       cardGeom.dispose();
-      fallbackTex.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
@@ -772,21 +711,14 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     <section id="projects" ref={containerRef} className="relative w-full text-gray-100 py-28 px-4 md:px-10 border-t border-white/5">
       {headerContent}
       <div className="max-w-7xl mx-auto mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PORTFOLIO_PROJECTS.map((proj) => (
+        {PORTFOLIO_PROJECTS.map((proj, idx) => (
           <button
             key={proj.id}
             data-project-fallback
             onClick={() => onSelectProject(proj)}
             className="glass glass-panel-card h-auto p-0 block whitespace-normal rounded-2xl overflow-hidden text-left group hover:scale-[1.02] transition-transform duration-300"
           >
-            <ProjectVideoFallback project={proj} />
-            <div className="p-5">
-              <span className="text-xs uppercase tracking-[0.2em] text-red-400 font-bold">
-                {proj.category}
-              </span>
-              <h3 className="text-xl font-black text-white mt-1">{proj.title}</h3>
-              <p className="text-gray-400 text-sm mt-1">{proj.subtitle}</p>
-            </div>
+            <ProjectCardFallback project={proj} idx={idx} />
           </button>
         ))}
       </div>
