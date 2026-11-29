@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { Stats } from './components/Stats';
 import { Projects } from './components/Projects';
 import { About } from './components/About';
+import { Qualifications } from './components/Qualifications';
 import { Services } from './components/Services';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
@@ -57,41 +58,34 @@ export function App() {
 
   return (
     <div className="relative isolate min-h-screen text-gray-100 flex flex-col font-sans selection:bg-[#a31515] selection:text-white bg-[#07070a]">
-      {/* 3D WebGL Starfield with forward scroll travel and click shockwaves */}
       <ParticleField />
 
-      {/* Ambient colour behind the glass: red glow orbs */}
       <div className="ambient" aria-hidden="true">
         <i className="o1" />
         <i className="o3" />
       </div>
 
-      {/* Interactive 2D spark & lightning cursor */}
       <SparkCursor />
 
-      {/* Progressive glitch countdown loader */}
       {loading && <GlitchLoader onComplete={handlePreloaderComplete} />}
 
-      {/* Dynamic Navbar with blur on scroll */}
       <Navbar />
 
-      {/* Main Portfolio Sections */}
       <main className="relative z-10 w-full flex-1">
         <Hero />
         <Stats />
         <Projects onSelectProject={handleSelectProject} />
         <About />
+        <Qualifications />
         <Services />
         <Skills />
         <Contact />
       </main>
 
-      {/* Footer */}
       <div className="relative z-10">
         <Footer />
       </div>
 
-      {/* Video Modal Player */}
       <VideoModal
         project={isModalOpen ? selectedProject : null}
         onClose={handleCloseModal}
