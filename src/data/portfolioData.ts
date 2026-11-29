@@ -7,8 +7,8 @@
 /* ───────────── 1. BASIC INFO ───────────── */
 export const SITE = {
   name: 'SAJJAD ALI',
-  pageTitle: 'Sajjad Ali – Procurement & Purchasing Officer',
-  role: 'Procurement & Purchasing Officer',
+  pageTitle: 'Sajjad Ali – Procurement Officer',
+  role: 'Procurement Officer',
   email: 'sajjad.ali.procurement@gmail.com',
   phone: '966542475245',
   whatsappMessage: 'Hi Sajjad, I visited your portfolio and would like to connect regarding Procurement opportunities.',
@@ -25,7 +25,7 @@ export const HERO = {
   secondaryButton: 'Get In Touch',
   image: 'https://i.postimg.cc/50BTdSh1/Hero-tab.png',
   imageAlt: 'Portrait of Sajjad Ali',
-  imagePosition: '69% center',
+  imagePosition: '85% center',
 };
 
 /* ───────────── 3. LOADING SCREEN ───────────── */
@@ -41,7 +41,7 @@ export const ABOUT = {
   portraitAlt: 'Sajjad Ali Full Portrait',
   portraitCaption: 'Procurement Officer',
   paragraphs: [
-    "I'm a Procurement & Purchasing Officer based in Riyadh working on the Banan City Mega Project (TMG & NHC, supervised by ZFP, Project No: J23-05900).",
+    "I'm a Procurement Officer based in Riyadh working on the Banan City Mega Project (TMG & NHC, supervised by ZFP, Project No: J23-05900).",
     'I turn complex site material requirements into smooth supply chains—handling RFQs, Purchase Orders, vendor comparative statements, inventory control, and document management using Odoo ERP and Advanced Excel.',
   ],
   technologies: ['Odoo ERP', 'Advanced Excel', 'Document Control', 'RFQ & PO', 'Vendor CS', 'P2P Flow'],
@@ -53,6 +53,7 @@ export const SOCIALS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sajjad-ali-880a03338' },
   { id: 'twitter', label: 'X (Twitter)', href: 'https://x.com/Sajjad_Procure' },
   { id: 'cv', label: 'Download CV', href: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing' },
+  { id: 'card', label: 'Business Card', href: 'https://drive.google.com/file/d/1-DgiBlf9JHkGFjpOtMyysha99J2KfkSx/view?usp=sharing' },
 ] as const;
 
 /* ───────────── 6. TECHNICAL SKILLS (6 cards look best) ───────────── */
@@ -93,9 +94,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'Banan City Mega Project (BV.1 & BV.2)',
     category: 'Mega Project',
     poster: '/assets/thumbnails/project-1-1.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
     description: 'Material procurement, sewer & UPVC fittings tracking, and safety equipment stock control across Fanar zones.',
     tags: ['Odoo ERP', 'TMG & NHC', 'Stock Control'],
-    liveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
   },
   {
     id: 'homes-bannan',
@@ -104,9 +106,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'PR, PO & Supplier Payment Tracking',
     category: 'Mega Project',
     poster: '/assets/thumbnails/project-2-1.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
     description: 'End-to-end Purchase Requisition (PR) logs, Odoo Purchase Order monitoring, and vendor delivery follow-up.',
     tags: ['Odoo ERP', 'Excel', 'Supplier CS'],
-    liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
   },
   {
     id: 'project-bv4',
@@ -115,9 +118,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'UPVC Pipes & Quantity Reconciliation',
     category: 'Mega Project',
     poster: '/assets/thumbnails/project-3-1.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
     description: 'Required vs. ordered vs. site-received material reconciliation under ZFP supervision (Project J23-05900).',
     tags: ['Material Balance', 'ZFP Supervision', 'Riyadh'],
-    liveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
   },
   {
     id: 'po-tracker-dashboard',
@@ -126,9 +130,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: '66 POs • $35,127 Financial Analytics',
     category: 'Dashboards',
     poster: '/assets/thumbnails/project-4-1.jpg',
+    driveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
     description: 'Automated Excel procurement dashboard tracking 66 Purchase Orders, payment completion (71.3%), and vendor spend.',
     tags: ['Advanced Excel', 'Analytics', 'P2P'],
-    liveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
   },
   {
     id: 'vendor-comparative-statement',
@@ -137,9 +142,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: '7.99% Cost Savings (1,640 SAR Saved)',
     category: 'Dashboards',
     poster: '/assets/thumbnails/project-5-1.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
     description: 'Multi-supplier quotation evaluation matrix for UPVC pipes achieving 7.99% direct procurement cost reduction.',
     tags: ['Cost Savings', 'Vendor Evaluation', 'RFQ'],
-    liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
   },
   {
     id: 'office-document-control',
@@ -148,9 +154,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'Administrative Business Pattern Co.',
     category: 'Operations',
     poster: '/assets/thumbnails/project-6-1.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
     description: 'Standardized ISO document numbering registers, revision tracking, and fast-retrieval digital archiving.',
     tags: ['ISO Control', 'Digital Archive', 'Riyadh'],
-    liveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
   },
 ];
 
