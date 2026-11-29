@@ -25,9 +25,9 @@ export const HERO = {
   tagline: 'Procurement professional with hands-on experience in RFQs, purchase orders, supplier coordination, material tracking, and procurement documentation using Odoo ERP and Microsoft Excel.',
   primaryButton: 'EXPLORE PROJECTS',
   secondaryButton: 'Get In Touch',
-  image: 'https://i.postimg.cc/zX3bYvyj/Hero-(1).png',
+  image: 'https://i.postimg.cc/j22FhPZp/new.png',
   imageAlt: 'Portrait of Sajjad Ali',
-  imagePosition: '85% center',
+  imagePosition: '76% center',
 };
 
 /* ───────────── 3. LOADING SCREEN ───────────── */
