@@ -53,7 +53,6 @@ export const SOCIALS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sajjad-ali-880a03338' },
   { id: 'twitter', label: 'X (Twitter)', href: 'https://x.com/Sajjad_Procure' },
   { id: 'cv', label: 'Download CV', href: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing' },
-  { id: 'card', label: 'Business Card', href: 'https://drive.google.com/file/d/1-DgiBlf9JHkGFjpOtMyysha99J2KfkSx/view?usp=sharing' },
 ] as const;
 
 /* ───────────── 6. TECHNICAL SKILLS (6 cards look best) ───────────── */
@@ -69,7 +68,7 @@ export const SKILL_CARDS: { name: string; category: string; level: string }[] = 
 /* ───────────── 6b. TECH STACK STRIP ───────────── */
 export const TECH_STACK: string[] = ['Odoo ERP', 'Excel', 'Doc Control', 'Vendor CS', 'Inventory', 'P2P Flow'];
 
-/* ───────────── 7. PROJECTS (Linked to your exact Google Drive files & previews) ───────────── */
+/* ───────────── 7. PROJECTS ───────────── */
 export interface Project {
   id: string;
   title: string;
@@ -93,11 +92,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     title: 'Fanar Bannan Project',
     subtitle: 'Banan City Mega Project (BV.1 & BV.2)',
     category: 'Mega Project',
-    poster: 'https://drive.google.com/thumbnail?id=1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0&sz=w1280',
-    driveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
-    liveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
+    poster: '/assets/thumbnails/project-1-1.jpg',
     description: 'Material procurement, sewer & UPVC fittings tracking, and safety equipment stock control across Fanar zones.',
     tags: ['Odoo ERP', 'TMG & NHC', 'Stock Control'],
+    liveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
   },
   {
     id: 'homes-bannan',
@@ -105,11 +103,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     title: 'Homes Bannan Project',
     subtitle: 'PR, PO & Supplier Payment Tracking',
     category: 'Mega Project',
-    poster: 'https://drive.google.com/thumbnail?id=1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx&sz=w1280',
-    driveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
-    liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
+    poster: '/assets/thumbnails/project-2-1.jpg',
     description: 'End-to-end Purchase Requisition (PR) logs, Odoo Purchase Order monitoring, and vendor delivery follow-up.',
     tags: ['Odoo ERP', 'Excel', 'Supplier CS'],
+    liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
   },
   {
     id: 'project-bv4',
@@ -117,11 +114,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     title: 'Project B.V.4 Material Control',
     subtitle: 'UPVC Pipes & Quantity Reconciliation',
     category: 'Mega Project',
-    poster: 'https://drive.google.com/thumbnail?id=1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF&sz=w1280',
-    driveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
-    liveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
+    poster: '/assets/thumbnails/project-3-1.jpg',
     description: 'Required vs. ordered vs. site-received material reconciliation under ZFP supervision (Project J23-05900).',
     tags: ['Material Balance', 'ZFP Supervision', 'Riyadh'],
+    liveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
   },
   {
     id: 'po-tracker-dashboard',
@@ -129,11 +125,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     title: 'PO Tracker Excel Dashboard',
     subtitle: '66 POs • $35,127 Financial Analytics',
     category: 'Dashboards',
-    poster: 'https://drive.google.com/thumbnail?id=17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d&sz=w1280',
-    driveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
-    liveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
+    poster: '/assets/thumbnails/project-4-1.jpg',
     description: 'Automated Excel procurement dashboard tracking 66 Purchase Orders, payment completion (71.3%), and vendor spend.',
     tags: ['Advanced Excel', 'Analytics', 'P2P'],
+    liveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
   },
   {
     id: 'vendor-comparative-statement',
@@ -141,11 +136,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     title: 'Vendor Comparative Statement',
     subtitle: '7.99% Cost Savings (1,640 SAR Saved)',
     category: 'Dashboards',
-    poster: 'https://drive.google.com/thumbnail?id=1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ&sz=w1280',
-    driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
-    liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
+    poster: '/assets/thumbnails/project-5-1.jpg',
     description: 'Multi-supplier quotation evaluation matrix for UPVC pipes achieving 7.99% direct procurement cost reduction.',
     tags: ['Cost Savings', 'Vendor Evaluation', 'RFQ'],
+    liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
   },
   {
     id: 'office-document-control',
@@ -153,11 +147,10 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     title: 'Office Document Control System',
     subtitle: 'Administrative Business Pattern Co.',
     category: 'Operations',
-    poster: 'https://drive.google.com/thumbnail?id=1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq&sz=w1280',
-    driveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
-    liveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
+    poster: '/assets/thumbnails/project-6-1.jpg',
     description: 'Standardized ISO document numbering registers, revision tracking, and fast-retrieval digital archiving.',
     tags: ['ISO Control', 'Digital Archive', 'Riyadh'],
+    liveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
   },
 ];
 
