@@ -179,3 +179,38 @@ export const CLIENT_STATS = [
 
 /* Derived – do not edit */
 export const WHATSAPP_URL = `https://wa.me/${SITE.phone}?text=${encodeURIComponent(SITE.whatsappMessage)}`;
+/* ───────────── 10. EDUCATION & CERTIFICATIONS ───────────── */
+export const EDUCATION_ITEMS = [
+  {
+    id: 'edu-1',
+    degree: 'Bachelor of Commerce (B.Com)',
+    institution: 'Veer Bahadur Singh Purvanchal University',
+    year: 'Graduated',
+    details: 'Accounting, Business Economics, Financial Management & Commercial Operations.',
+    driveUrl: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing',
+  },
+] as const;
+
+export const CERTIFICATION_ITEMS = [
+  {
+    id: 'cert-1',
+    title: 'Odoo ERP Procurement & Inventory Operations',
+    issuer: 'Enterprise ERP Workflow Certification',
+    badge: 'ODOO ERP',
+    driveUrl: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing',
+  },
+  {
+    id: 'cert-2',
+    title: 'Advanced Excel & Procurement Analytics',
+    issuer: 'Financial Dashboards, Pivot Tables & Cost Modeling',
+    badge: 'EXCEL PRO',
+    driveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
+  },
+  {
+    id: 'cert-3',
+    title: 'ISO Document Control & Digital Archiving',
+    issuer: 'Construction & Mega-Project Documentation Standards',
+    badge: 'ISO CONTROL',
+    driveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
+  },
+] as const;
