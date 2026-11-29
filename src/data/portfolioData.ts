@@ -1,6 +1,6 @@
 /**
  * ╔══════════════════════════════════════════════════════════════╗
- * ║  SAJJAD ALI - PROCUREMENT PORTFOLIO DATA (100% ORIGINAL)     ║
+ * ║  SAJJAD ALI - PROCUREMENT PORTFOLIO DATA                     ║
  * ╚══════════════════════════════════════════════════════════════╝
  */
 
@@ -13,7 +13,7 @@ export const SITE = {
   phone: '966542475245',
   whatsappMessage: 'Hi Sajjad, I visited your portfolio and would like to connect regarding Procurement opportunities.',
   available: true,
-  cvUrl: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing',
+  cvUrl: 'https://drive.google.com/file/d/1lGy8nhXa-wkG7Y8XlKsvngVwPeJWNmWS/view?usp=drivesdk',
   businessCardUrl: 'https://drive.google.com/file/d/1-DgiBlf9JHkGFjpOtMyysha99J2KfkSx/view?usp=sharing',
 };
 
@@ -46,15 +46,29 @@ export const ABOUT = {
     'Based in Riyadh, Saudi Arabia, I am a Procurement Officer working on the Banan City Mega Project (Residential & Infrastructure Development by TMG & NHC, supervised by ZFP, Project No: J23-05900) since Sep 19, 2026. Experienced in procurement operations, RFQ management, purchase orders, supplier coordination, and material tracking using Odoo ERP and Microsoft Excel.',
     'My previous experience as a Document Controller at Administrative Business Pattern Co. (Sep 2024 – Jul 2026) strengthened my skills in office document management, revision control, record organization, and digital archiving supporting efficient operations.',
   ],
-  technologies: ['Odoo ERP', 'Microsoft Excel', 'Document Control', 'Supplier Coordination', 'Inventory & Materials', 'Microsoft Office'],
-  focus: ['Windows 11 Setup (Installation & Configuration)', 'Microsoft Office Suite (Setup & Troubleshooting)'],
+  technologies: [
+    'Odoo ERP',
+    'Microsoft Excel',
+    'Microsoft Word',
+    'PowerPoint',
+    'MS Outlook',
+    'PDF Editing & Merging',
+    'Document Control',
+    'RFQ & PO Management',
+  ],
+  focus: [
+    'Vendor Comparative Statements (CS)',
+    'Material & Inventory Reconciliation',
+    'P2P (Procure-to-Pay) Workflow',
+    'Digital Archiving & ISO Registers',
+  ],
 };
 
 /* ───────────── 5. SOCIAL LINKS (footer) ───────────── */
 export const SOCIALS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sajjad-ali-880a03338' },
   { id: 'twitter', label: 'X (Twitter)', href: 'https://x.com/Sajjad_Procure' },
-  { id: 'cv', label: 'Download CV (PDF)', href: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing' },
+  { id: 'cv', label: 'Download CV (PDF)', href: 'https://drive.google.com/file/d/1lGy8nhXa-wkG7Y8XlKsvngVwPeJWNmWS/view?usp=drivesdk' },
   { id: 'card', label: 'Business Card', href: 'https://drive.google.com/file/d/1-DgiBlf9JHkGFjpOtMyysha99J2KfkSx/view?usp=sharing' },
 ] as const;
 
@@ -68,19 +82,25 @@ export const SKILL_CARDS: { name: string; category: string; level: string; drive
   },
   {
     name: 'Microsoft Excel',
-    category: 'Advanced tracking sheets, balances, and material logs.',
+    category: 'Advanced tracking sheets, pivot tables & PO dashboards.',
     level: 'Advanced',
     driveUrl: 'https://drive.google.com/file/d/1hgBAokxfa8GgLA8i_WqZSQhiwE79Cgi9/view?usp=sharing',
   },
   {
+    name: 'Word, PowerPoint & PDF',
+    category: 'Official letters, presentations, PDF merging & editing.',
+    level: 'Advanced',
+    driveUrl: 'https://drive.google.com/file/d/1-FWhJ0nsFUOjt8_IY6LYUxan7Xiqf1b6/view?usp=sharing',
+  },
+  {
     name: 'Document Control',
-    category: 'File organization, versioning, and record retrieval.',
+    category: 'File organization, ISO numbering, versioning & archives.',
     level: 'Advanced',
     driveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
   },
   {
     name: 'Supplier Coordination',
-    category: 'Supplier pricing, follow-ups, and delivery coordination.',
+    category: 'MS Outlook vendor correspondence, RFQs & Comparative Sheets.',
     level: 'Proficient',
     driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
   },
@@ -90,26 +110,22 @@ export const SKILL_CARDS: { name: string; category: string; level: string; drive
     level: 'Proficient',
     driveUrl: 'https://drive.google.com/file/d/1Oik3W1rHQy9lvfPP5Kc16Ief1XOlaPhQ/view?usp=sharing',
   },
-  {
-    name: 'Microsoft Office',
-    category: 'Document preparation, presentation, and data management.',
-    level: 'Proficient',
-    driveUrl: 'https://drive.google.com/file/d/1-FWhJ0nsFUOjt8_IY6LYUxan7Xiqf1b6/view?usp=sharing',
-  },
 ];
 
 /* ───────────── 6b. TECH STACK STRIP ───────────── */
 export const TECH_STACK: string[] = [
   'Odoo ERP',
   'Microsoft Excel',
+  'Microsoft Word',
+  'PowerPoint',
+  'MS Outlook',
+  'PDF Editing',
   'Document Control',
-  'Supplier Coordination',
-  'Inventory & Materials',
-  'Microsoft Office',
-  'Windows 11 Setup',
+  'Supplier CS',
+  'Windows 11',
 ];
 
-/* ───────────── 7. PROJECTS (Exact 4 Projects from your original website) ───────────── */
+/* ───────────── 7. PROJECTS (6 Balanced Cards: 4 Site/Office Projects + 2 System Projects) ───────────── */
 export interface Project {
   id: string;
   title: string;
@@ -132,7 +148,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     kind: 'software',
     title: 'Fanar Bannan',
     subtitle: 'Material Procurement & Stock Monitoring (Fanar BV.1 & BV.2)',
-    category: 'SSCC • J23-05900',
+    category: 'MEGA PROJECT',
     driveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
     liveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
     description: 'Sewer materials and rubber rings tracking, safety equipment inventory control in Fanar zones, and stock balance & reorder level monitoring.',
@@ -143,7 +159,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     kind: 'software',
     title: 'Homes Bannan',
     subtitle: 'PR, PO & Payment Management (Homes Banan Part 1 & 2)',
-    category: 'SSCC • J23-05900',
+    category: 'MEGA PROJECT',
     driveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
     liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
     description: 'Purchase Requisition (PR) tracking log for Homes Banan, Purchase Order (PO) monitoring system via Odoo, and supplier payment status & delivery follow-up.',
@@ -152,52 +168,98 @@ export const PORTFOLIO_PROJECTS: Project[] = [
   {
     id: 'project-bv4',
     kind: 'software',
-    title: 'B.V.4',
-    subtitle: 'Project Material Procurement & Delivery (BV.4)',
-    category: 'SSCC • J23-05900',
+    title: 'Project B.V.4',
+    subtitle: 'UPVC Pipes & Material Reconciliation (BV.4)',
+    category: 'MEGA PROJECT',
     driveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
     liveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
     description: 'UPVC pipes and fittings quantity balance for BV.4, required vs. ordered vs. received quantity reconciliation, and site delivery monitoring & ZFP logs.',
     tags: ['Material Balance', 'ZFP Supervision', 'UPVC Pipes'],
   },
   {
+    id: 'po-tracker-system',
+    kind: 'software',
+    title: 'PO Tracker System',
+    subtitle: '66+ POs • $35,127 Financial & Delivery Dashboard',
+    category: 'SYSTEM & ANALYTICS',
+    driveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
+    description: 'Automated Excel procurement dashboard tracking 66 Purchase Orders, ordered vs. delivered volumes, and 71.3% payment completion metrics.',
+    tags: ['Advanced Excel', 'KPI Dashboard', 'P2P'],
+  },
+  {
+    id: 'vendor-comparative-cs',
+    kind: 'software',
+    title: 'Vendor Comparative CS',
+    subtitle: 'Multi-Vendor Bid Evaluation • 7.99% Cost Savings',
+    category: 'SYSTEM & ANALYTICS',
+    driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
+    liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
+    description: 'Side-by-side supplier comparison sheet evaluating unit prices, 15% VAT totals, and delivery timelines — achieving 1,640 SAR (7.99%) savings.',
+    tags: ['Supplier CS', 'Cost Saving', 'RFQ Matrix'],
+  },
+  {
     id: 'office-document-control',
     kind: 'software',
     title: 'Office Document Control',
-    subtitle: 'Office Works & Digital Records Management',
-    category: 'Sep 2024 – Jul 2026',
+    subtitle: 'ISO Numbering Registers & Digital Archiving',
+    category: 'OPERATIONS',
     driveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
     liveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
-    description: 'Managed office document operations, physical and electronic files, standardized document numbering register & revision control, and digital archive for easy retrieval.',
+    description: 'Managed office document operations, physical and electronic files, standardized document numbering register & revision control for fast retrieval.',
     tags: ['Office Work', 'Digital Archive', 'Revision Control'],
   },
 ];
 
-/* ───────────── 8. PROCUREMENT TOOLS & SAMPLE WORK ───────────── */
+/* ───────────── 8. PROCUREMENT SAMPLES & WORKFLOWS (6 Live Clickable Samples) ───────────── */
 export const SERVICES_PRICING = [
   {
     id: 'service-1',
-    title: 'Purchase Order Tracker Excel Template (66 POs • $35,127.00 • 71.3% Paid)',
-    priceLabel: 'SAMPLE 01',
-    price: 'OPEN ↗',
+    title: 'Purchase Order Tracker Excel Dashboard (66 POs • $35,127.00)',
+    priceLabel: '71.3% PAID',
+    price: 'OPEN SAMPLE ↗',
     featured: true,
     driveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
   },
   {
     id: 'service-2',
-    title: 'Vendor Comparative Statement (CS) — UPVC Pipes (Savings: 1,640 SAR / 7.99%)',
-    priceLabel: 'SAMPLE 02',
-    price: 'OPEN ↗',
+    title: 'Vendor Comparative Statement (CS) — UPVC Pipes & Fittings',
+    priceLabel: '7.99% SAVED',
+    price: 'OPEN SAMPLE ↗',
     featured: false,
     driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
   },
   {
     id: 'service-3',
-    title: 'P2P (Procure to Pay) End-to-End 7-Stage Process Flow (PR → RFQ → CS → PO → GR → IV → PAY)',
-    priceLabel: 'SAMPLE 03',
-    price: 'OPEN ↗',
+    title: 'P2P (Procure to Pay) 7-Stage End-to-End Workflow Diagram',
+    priceLabel: 'PR → PO → PAY',
+    price: 'OPEN SAMPLE ↗',
     featured: false,
     driveUrl: 'https://drive.google.com/file/d/1GJEJvnw-YNP75Luv66afXLlhbISrtUWn/view?usp=sharing',
+  },
+  {
+    id: 'service-4',
+    title: 'Odoo ERP RFQ & Purchase Order Management Workflow',
+    priceLabel: 'ODOO ERP',
+    price: 'OPEN SAMPLE ↗',
+    featured: false,
+    driveUrl: 'https://drive.google.com/file/d/1_TEdHoNPOUmozXh-m1vG2BMG0Z_oKekM/view?usp=sharing',
+  },
+  {
+    id: 'service-5',
+    title: 'Inventory & Site Material Balance Reconciliation Log',
+    priceLabel: 'STOCK CONTROL',
+    price: 'OPEN SAMPLE ↗',
+    featured: false,
+    driveUrl: 'https://drive.google.com/file/d/1Oik3W1rHQy9lvfPP5Kc16Ief1XOlaPhQ/view?usp=sharing',
+  },
+  {
+    id: 'service-6',
+    title: 'PR & Supplier Payment Request Documentation Sample',
+    priceLabel: 'MS OFFICE & PDF',
+    price: 'OPEN SAMPLE ↗',
+    featured: false,
+    driveUrl: 'https://drive.google.com/file/d/1-FWhJ0nsFUOjt8_IY6LYUxan7Xiqf1b6/view?usp=sharing',
   },
 ] as const;
 
