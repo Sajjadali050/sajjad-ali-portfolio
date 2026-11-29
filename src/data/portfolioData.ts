@@ -25,7 +25,7 @@ export const HERO = {
   tagline: 'Procurement professional with hands-on experience in RFQs, purchase orders, supplier coordination, material tracking, and procurement documentation using Odoo ERP and Microsoft Excel.',
   primaryButton: 'EXPLORE PROJECTS',
   secondaryButton: 'Get In Touch',
-  image: 'https://i.postimg.cc/50BTdSh1/Hero-tab.png',
+  image: 'https://i.postimg.cc/zX3bYvyj/Hero-(1).png',
   imageAlt: 'Portrait of Sajjad Ali',
   imagePosition: '85% center',
 };
@@ -39,7 +39,7 @@ export const LOADER = {
 /* ───────────── 4. ABOUT ───────────── */
 export const ABOUT = {
   eyebrow: 'Procurement-minded · Systems-focused',
-  portrait: 'https://i.postimg.cc/5NNGTvpL/identy-card.png',
+  portrait: 'https://i.postimg.cc/bY9WfY7Z/ide.png',
   portraitAlt: 'Sajjad Ali Full Portrait',
   portraitCaption: 'Procurement Officer',
   paragraphs: [
