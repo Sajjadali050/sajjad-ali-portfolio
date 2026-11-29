@@ -1,81 +1,74 @@
 /**
  * ╔══════════════════════════════════════════════════════════════╗
- * ║  THE ONLY FILE YOU NEED TO EDIT FOR TEXT CONTENT             ║
- * ║  (images live in /public – see README.md)                    ║
+ * ║  SAJJAD ALI - PROCUREMENT PORTFOLIO DATA                     ║
  * ╚══════════════════════════════════════════════════════════════╝
  */
 
 /* ───────────── 1. BASIC INFO ───────────── */
 export const SITE = {
-  name: 'Your Name', // shown in navbar, footer, hero, about
-  pageTitle: 'Your Name – Your Role', // browser tab title
-  role: 'Your Role', // footer subtitle
-  email: 'you@example.com',
-  // digits only, with country code, no + or spaces (e.g. 919876543210)
-  phone: '910000000000',
-  whatsappMessage: 'Hi, I visited your portfolio and would like to get in touch.',
+  name: 'SAJJAD ALI',
+  pageTitle: 'Sajjad Ali – Procurement & Purchasing Officer',
+  role: 'Procurement & Purchasing Officer',
+  email: 'sajjad.ali.procurement@gmail.com',
+  phone: '966542475245',
+  whatsappMessage: 'Hi Sajjad, I visited your portfolio and would like to connect regarding Procurement opportunities.',
   available: true,
 };
 
 /* ───────────── 2. HERO (top of page) ───────────── */
 export const HERO = {
-  eyebrow: 'YOUR PROFESSION • YOUR SPECIALITY',
-  headline: 'YOUR NAME', // big text, use CAPS
-  roles: ['YOUR ROLE ONE', 'YOUR ROLE TWO'] as [string, string],
-  tagline: 'One sentence about what you do and the value you bring.',
+  eyebrow: 'PROCUREMENT OFFICER • BANAN CITY MEGA PROJECT',
+  headline: 'SAJJAD ALI',
+  roles: ['PROCUREMENT OFFICER', 'ODOO ERP & EXCEL'] as [string, string],
+  tagline: 'Managing RFQs, Purchase Orders, supplier coordination & material control for mega construction projects in Riyadh.',
   primaryButton: 'EXPLORE MY WORK',
   secondaryButton: 'Get In Touch',
-  image: '/assets/hero-red-bg.jpg', // 1920x1080, subject on the RIGHT side
-  imageAlt: 'Portrait of Your Name',
-  imagePosition: '69% center', // CSS object-position fallback
+  image: 'https://i.postimg.cc/50BTdSh1/Hero-tab.png',
+  imageAlt: 'Portrait of Sajjad Ali',
+  imagePosition: '69% center',
 };
 
 /* ───────────── 3. LOADING SCREEN ───────────── */
 export const LOADER = {
-  statement: 'YOUR ONE LINE STATEMENT GOES RIGHT HERE',
-  redWords: ['STATEMENT', 'HERE'], // words highlighted in red
+  statement: 'STREAMLINING MEGA-PROJECT SUPPLY CHAINS & PROCUREMENT',
+  redWords: ['MEGA-PROJECT', 'PROCUREMENT'],
 };
 
 /* ───────────── 4. ABOUT ───────────── */
 export const ABOUT = {
-  eyebrow: 'Your Role · Your Field · Your Strength',
-  portrait: '/media/profile.webp', // 4:5 portrait photo
-  portraitAlt: 'Portrait of Your Name',
-  portraitCaption: 'Your Title', // small red text under the name on the photo
+  eyebrow: 'Procurement Officer · Odoo ERP · Document Control',
+  portrait: 'https://i.postimg.cc/5NNGTvpL/identy-card.png',
+  portraitAlt: 'Sajjad Ali Full Portrait',
+  portraitCaption: 'Procurement Officer',
   paragraphs: [
-    'First paragraph: who you are and what you do, in one or two sentences.',
-    'Second paragraph: what you care about, how you work, or what you are looking for.',
+    "I'm a Procurement & Purchasing Officer based in Riyadh working on the Banan City Mega Project (TMG & NHC, supervised by ZFP, Project No: J23-05900).",
+    'I turn complex site material requirements into smooth supply chains—handling RFQs, Purchase Orders, vendor comparative statements, inventory control, and document management using Odoo ERP and Advanced Excel.',
   ],
-  technologies: ['Skill One', 'Skill Two', 'Skill Three', 'Skill Four', 'Skill Five', 'Skill Six'],
-  focus: ['Focus Area One', 'Focus Area Two', 'Focus Area Three'],
+  technologies: ['Odoo ERP', 'Advanced Excel', 'Document Control', 'RFQ & PO', 'Vendor CS', 'P2P Flow'],
+  focus: ['Mega-Project Procurement', 'Supplier Coordination', 'Inventory & Material Control'],
 };
 
 /* ───────────── 5. SOCIAL LINKS (footer) ───────────── */
 export const SOCIALS = [
-  { id: 'github', label: 'GitHub', href: 'https://github.com/your-username' },
-  { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/your-username' },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sajjad-ali-880a03338' },
+  { id: 'twitter', label: 'X (Twitter)', href: 'https://x.com/Sajjad_Procure' },
+  { id: 'cv', label: 'Download CV', href: 'https://drive.google.com/file/d/1e9Lp08tXyBt0VAPHP-sBGdXWsKdwn_lN/view?usp=sharing' },
 ] as const;
 
 /* ───────────── 6. TECHNICAL SKILLS (6 cards look best) ───────────── */
 export const SKILL_CARDS: { name: string; category: string; level: string }[] = [
-  { name: 'Skill One', category: 'Tool A · Tool B', level: 'Advanced' },
-  { name: 'Skill Two', category: 'Tool A · Tool B', level: 'Advanced' },
-  { name: 'Skill Three', category: 'Tool A · Tool B', level: 'Proficient' },
-  { name: 'Skill Four', category: 'Tool A · Tool B', level: 'Proficient' },
-  { name: 'Skill Five', category: 'Tool A · Tool B', level: 'Proficient' },
-  { name: 'Skill Six', category: 'Tool A · Tool B', level: 'Proficient' },
+  { name: 'Odoo ERP', category: 'RFQs · Purchase Orders · Approvals', level: 'Advanced' },
+  { name: 'Advanced Excel', category: 'PO Trackers · Cost Dashboards', level: 'Advanced' },
+  { name: 'Document Control', category: 'ISO Numbering · Digital Archives', level: 'Advanced' },
+  { name: 'Supplier Coordination', category: 'Vendor CS · Price Negotiation', level: 'Proficient' },
+  { name: 'Inventory Management', category: 'Stock Balance · Reorder Levels', level: 'Proficient' },
+  { name: 'Procure-to-Pay (P2P)', category: 'PR · RFQ · PO · Delivery & Payment', level: 'Proficient' },
 ];
 
-/* ───────────── 6b. TECH STACK STRIP (logos under the skills) ─────────────
- * Use names with a built-in logo: React, JavaScript, Python, FastAPI, PostgreSQL,
- * Supabase, SQLite, Three.js, GSAP. Any other name still shows as a lettered badge. */
-export const TECH_STACK: string[] = ['React', 'JavaScript', 'Python', 'PostgreSQL', 'Three.js', 'GSAP'];
+/* ───────────── 6b. TECH STACK STRIP ───────────── */
+export const TECH_STACK: string[] = ['Odoo ERP', 'Excel', 'Doc Control', 'Vendor CS', 'Inventory', 'P2P Flow'];
 
-/* ───────────── 7. PROJECTS ─────────────
- * Thumbnails: put project-<n>-1.jpg, -2.jpg, -3.jpg in /public/assets/thumbnails/
- * (card cycles through 1-3). Set poster to the "-1.jpg" file.
- * Add liveUrl / repoUrl to show "View Live" / "View Code" buttons.
- * 6 or 9 projects fill the 3D grid best. */
+/* ───────────── 7. PROJECTS ───────────── */
 export interface Project {
   id: string;
   title: string;
@@ -94,83 +87,87 @@ export interface Project {
 
 export const PORTFOLIO_PROJECTS: Project[] = [
   {
-    id: 'project-one',
+    id: 'fanar-bannan',
     kind: 'software',
-    title: 'Project One',
-    subtitle: 'One-line subtitle',
-    category: 'Category One',
+    title: 'Fanar Bannan Project',
+    subtitle: 'Banan City Mega Project (BV.1 & BV.2)',
+    category: 'Mega Project',
     poster: '/assets/thumbnails/project-1-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
-    // liveUrl: 'https://example.com',
-    // repoUrl: 'https://github.com/your-username/project-one',
+    description: 'Material procurement, sewer & UPVC fittings tracking, and safety equipment stock control across Fanar zones.',
+    tags: ['Odoo ERP', 'TMG & NHC', 'Stock Control'],
+    liveUrl: 'https://drive.google.com/file/d/1VEeKPhCBR_D1nQa_IkIGuLqgzhbtFuM0/view?usp=sharing',
   },
   {
-    id: 'project-two',
+    id: 'homes-bannan',
     kind: 'software',
-    title: 'Project Two',
-    subtitle: 'One-line subtitle',
-    category: 'Category Two',
+    title: 'Homes Bannan Project',
+    subtitle: 'PR, PO & Supplier Payment Tracking',
+    category: 'Mega Project',
     poster: '/assets/thumbnails/project-2-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    description: 'End-to-end Purchase Requisition (PR) logs, Odoo Purchase Order monitoring, and vendor delivery follow-up.',
+    tags: ['Odoo ERP', 'Excel', 'Supplier CS'],
+    liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
   },
   {
-    id: 'project-three',
+    id: 'project-bv4',
     kind: 'software',
-    title: 'Project Three',
-    subtitle: 'One-line subtitle',
-    category: 'Category One',
+    title: 'Project B.V.4 Material Control',
+    subtitle: 'UPVC Pipes & Quantity Reconciliation',
+    category: 'Mega Project',
     poster: '/assets/thumbnails/project-3-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    description: 'Required vs. ordered vs. site-received material reconciliation under ZFP supervision (Project J23-05900).',
+    tags: ['Material Balance', 'ZFP Supervision', 'Riyadh'],
+    liveUrl: 'https://drive.google.com/file/d/1ocLaA1u7YhRVZrsg86EfTGUDP4K8QpHF/view?usp=sharing',
   },
   {
-    id: 'project-four',
+    id: 'po-tracker-dashboard',
     kind: 'software',
-    title: 'Project Four',
-    subtitle: 'One-line subtitle',
-    category: 'Category Two',
+    title: 'PO Tracker Excel Dashboard',
+    subtitle: '66 POs • $35,127 Financial Analytics',
+    category: 'Dashboards',
     poster: '/assets/thumbnails/project-4-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    description: 'Automated Excel procurement dashboard tracking 66 Purchase Orders, payment completion (71.3%), and vendor spend.',
+    tags: ['Advanced Excel', 'Analytics', 'P2P'],
+    liveUrl: 'https://drive.google.com/file/d/17yTt58V-Lk_mScmBZYFCxJWJPaGlB_7d/view?usp=sharing',
   },
   {
-    id: 'project-five',
+    id: 'vendor-comparative-statement',
     kind: 'software',
-    title: 'Project Five',
-    subtitle: 'One-line subtitle',
-    category: 'Category One',
+    title: 'Vendor Comparative Statement',
+    subtitle: '7.99% Cost Savings (1,640 SAR Saved)',
+    category: 'Dashboards',
     poster: '/assets/thumbnails/project-5-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    description: 'Multi-supplier quotation evaluation matrix for UPVC pipes achieving 7.99% direct procurement cost reduction.',
+    tags: ['Cost Savings', 'Vendor Evaluation', 'RFQ'],
+    liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
   },
   {
-    id: 'project-six',
+    id: 'office-document-control',
     kind: 'software',
-    title: 'Project Six',
-    subtitle: 'One-line subtitle',
-    category: 'Category Two',
+    title: 'Office Document Control System',
+    subtitle: 'Administrative Business Pattern Co.',
+    category: 'Operations',
     poster: '/assets/thumbnails/project-6-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    description: 'Standardized ISO document numbering registers, revision tracking, and fast-retrieval digital archiving.',
+    tags: ['ISO Control', 'Digital Archive', 'Riyadh'],
+    liveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
   },
 ];
 
-/* ───────────── 8. SERVICES & PRICING ───────────── */
+/* ───────────── 8. PROCUREMENT CAPABILITIES & SAMPLES ───────────── */
 export const SERVICES_PRICING = [
-  { id: 'service-1', title: 'Service One', priceLabel: 'Starts from', price: '₹0,000', featured: true },
-  { id: 'service-2', title: 'Service Two', priceLabel: 'Starts from', price: '₹0,000', featured: false },
-  { id: 'service-3', title: 'Service Three', priceLabel: 'From – to', price: '₹0,000 – ₹0,000', featured: false },
-  { id: 'service-4', title: 'Service Four', priceLabel: 'From – to', price: '₹0,000 – ₹0,000', featured: false },
-  { id: 'service-5', title: 'Service Five', priceLabel: 'From – to', price: '₹0,000 – ₹0,000', featured: false },
+  { id: 'service-1', title: 'Odoo ERP Purchase Order & RFQ Management', priceLabel: 'ERP SYSTEM', price: 'LIVE WORKFLOW', featured: true },
+  { id: 'service-2', title: 'Excel PO Tracking & Financial Dashboards', priceLabel: 'PORTFOLIO', price: '66+ POs TRACKED', featured: false },
+  { id: 'service-3', title: 'Supplier Comparative Statements (CS)', priceLabel: 'COST SAVING', price: '7.99% SAVED', featured: false },
+  { id: 'service-4', title: 'End-to-End Procure-to-Pay (P2P) Cycle', priceLabel: '7 STAGES', price: 'PR → PO → PAY', featured: false },
+  { id: 'service-5', title: 'ISO Document Control & Digital Archiving', priceLabel: 'EXPERIENCE', price: '2+ YEARS RIYADH', featured: false },
 ] as const;
 
 /* ───────────── 9. HEADLINE NUMBERS (under hero) ───────────── */
 export const CLIENT_STATS = [
-  { id: 'stat-1', value: 10, suffix: '+', label: 'Stat One' },
-  { id: 'stat-2', value: 5, suffix: '+', label: 'Stat Two' },
-  { id: 'stat-3', value: 3, suffix: '+', label: 'Stat Three' },
+  { id: 'stat-1', value: 66, suffix: '+', label: 'Purchase Orders Managed' },
+  { id: 'stat-2', value: 3, suffix: '+', label: 'Banan City Mega Zones' },
+  { id: 'stat-3', value: 2, suffix: '+', label: 'Years Experience in Riyadh' },
 ] as const;
 
 /* Derived – do not edit */
