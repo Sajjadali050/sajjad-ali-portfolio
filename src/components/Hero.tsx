@@ -21,7 +21,7 @@ import {
 const IMG_HERO_RED = HERO.image;
 
 /** Horizontal position (0..1) of the subject inside the 16:9 hero image. */
-const SUBJECT_X = 0.69;
+const SUBJECT_X = 0.74;
 
 /* ───────────────────────── Reveal-on-scroll for the hero copy ───────────────────────── */
 function useRevealOnScroll(rootRef: React.RefObject<HTMLElement>, selector: string) {
@@ -88,10 +88,10 @@ interface ShardState {
   edge: THREE.LineSegments;
   mat: THREE.MeshPhysicalMaterial;
   center: THREE.Vector2;
-  dir: THREE.Vector3; // direction the shard flies when the page scrolls
-  spin: THREE.Vector3; // tumble when scrolled away
-  lift: number; // hover lift 0..1
-  phase: number; // idle bobbing phase
+  dir: THREE.Vector3;
+  spin: THREE.Vector3;
+  lift: number;
+  phase: number;
   x: Spring;
   y: Spring;
   targetX: number;
@@ -99,9 +99,9 @@ interface ShardState {
 }
 
 export const Hero: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null); // <section>
-  const stageRef = useRef<HTMLDivElement>(null); // WebGL mount
-  const copyRef = useRef<HTMLDivElement>(null); // headline + CTAs
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [mobile, setMobile] = useState(false);
 
@@ -156,7 +156,6 @@ export const Hero: React.FC = () => {
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     camera.position.set(0, 0, 10);
 
-    /** Everything glass lives in this group (tilts toward the cursor). */
     const plate = new THREE.Group();
     scene.add(plate);
 
@@ -172,11 +171,90 @@ export const Hero: React.FC = () => {
     cursorLight.position.set(0, 0, 1.5);
     scene.add(cursorLight);
 
-    /* portrait texture is used as the glass' emissive colour = "image inside glass" */
+    /* ── Remove white halo fringe from transparent cutout edges ── */
+    const cleanWhiteFringe = (sourceImg: HTMLImageElement): HTMLCanvasElement => {
+      const off = document.createElement('canvas');
+      off.width = sourceImg.naturalWidth;
+      off.height = sourceImg.naturalHeight;
+      const octx = off.getContext('2d')!;
+      octx.drawImage(sourceImg, 0, 0);
+      const imgData = octx.getImageData(0, 0, off.width, off.height);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+        if (a > 0 && a < 245 && r > 170 && g > 170 && b > 170) {
+          d[i + 3] = Math.max(0, a - 140);
+          d[i] = 45;
+          d[i + 1] = 10;
+          d[i + 2] = 15;
+        }
+      }
+      octx.putImageData(imgData, 0, 0);
+      return off;
+    };
+
+    /* ── Composite 1920x1080 Widescreen Texture: Dark Left (for text) + Red Smoke & Portrait on Right ── */
     let textureReady = false;
-    const portrait = new THREE.TextureLoader().load(IMG_HERO_RED, () => (textureReady = true));
+    const compCanvas = document.createElement('canvas');
+    compCanvas.width = 1920;
+    compCanvas.height = 1080;
+    const ctx = compCanvas.getContext('2d')!;
+
+    const drawComposite = (img?: CanvasImageSource & { naturalWidth?: number; naturalHeight?: number; width?: number; height?: number }) => {
+      ctx.fillStyle = '#070709';
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      const redGlow = ctx.createRadialGradient(1420, 500, 40, 1420, 500, 680);
+      redGlow.addColorStop(0, 'rgba(225, 29, 45, 0.92)');
+      redGlow.addColorStop(0.45, 'rgba(135, 15, 25, 0.55)');
+      redGlow.addColorStop(1, 'rgba(7, 7, 9, 0)');
+      ctx.fillStyle = redGlow;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      const w = img?.naturalWidth || img?.width || 0;
+      const h = img?.naturalHeight || img?.height || 0;
+      if (img && w > 0 && h > 0) {
+        const targetH = 1010;
+        const aspect = w / h;
+        const targetW = targetH * aspect;
+        const drawX = 1430 - targetW / 2;
+        const drawY = 1080 - targetH;
+        ctx.save();
+        ctx.shadowColor = 'rgba(239, 68, 68, 0.75)';
+        ctx.shadowBlur = 45;
+        ctx.drawImage(img, drawX, drawY, targetW, targetH);
+        ctx.restore();
+      }
+
+      const leftFade = ctx.createLinearGradient(0, 0, 1180, 0);
+      leftFade.addColorStop(0, 'rgba(7, 7, 9, 0.98)');
+      leftFade.addColorStop(0.68, 'rgba(7, 7, 9, 0.85)');
+      leftFade.addColorStop(1, 'rgba(7, 7, 9, 0)');
+      ctx.fillStyle = leftFade;
+      ctx.fillRect(0, 0, 1180, 1080);
+    };
+
+    drawComposite();
+    const portrait = new THREE.CanvasTexture(compCanvas);
     portrait.colorSpace = THREE.SRGBColorSpace;
     portrait.anisotropy = 8;
+
+    const imgObj = new Image();
+    imgObj.crossOrigin = 'anonymous';
+    imgObj.onload = () => {
+      try {
+        const cleaned = cleanWhiteFringe(imgObj);
+        drawComposite(cleaned);
+      } catch {
+        drawComposite(imgObj);
+      }
+      portrait.needsUpdate = true;
+      textureReady = true;
+    };
+    imgObj.onerror = () => {
+      textureReady = true;
+    };
+    imgObj.src = IMG_HERO_RED;
 
     const baseMaterial = new THREE.MeshPhysicalMaterial({
       color: 0x14141b,
@@ -191,11 +269,10 @@ export const Hero: React.FC = () => {
       iridescenceThicknessRange: [100, 400],
       emissive: 0xffffff,
       emissiveMap: portrait,
-      emissiveIntensity: 0.92,
+      emissiveIntensity: 0.96,
       envMapIntensity: 0.28,
     });
 
-    /* tint the iridescent fresnel red so the rainbow film reads as crimson */
     const tintIridescence = (shader: THREE.WebGLProgramParametersWithUniforms) => {
       shader.uniforms.redReflection = { value: reflectionColor };
       shader.fragmentShader = 'uniform vec3 redReflection;\n' + shader.fragmentShader;
@@ -214,9 +291,8 @@ export const Hero: React.FC = () => {
       opacity: 0.2,
     });
 
-    /* ── build / rebuild the shards ── */
     let shards: ShardState[] = [];
-    let plateW = 1; // world-unit size of the plate
+    let plateW = 1;
     let plateH = 1;
     let isMobile = false;
 
@@ -234,7 +310,6 @@ export const Hero: React.FC = () => {
       const minSide = Math.min(plateW, plateH);
 
       SHARD_POLYGONS.forEach((poly, idx) => {
-        // wobble the shared crack vertices a touch so the glass feels alive
         const world: Pt[] = poly.map((p) => {
           let [px, py] = p;
           const b = BREATHING_VERTICES.indexOf(p);
@@ -242,7 +317,7 @@ export const Hero: React.FC = () => {
             px += Math.sin(t * 0.5 + b * 2.1) * 0.006;
             py += Math.cos(t * 0.4 + b * 1.3) * 0.006;
           }
-          if (isMobile) [px, py] = [py, px]; // portrait plate on phones
+          if (isMobile) [px, py] = [py, px];
           return [(px - 0.5) * plateW, (0.5 - py) * plateH];
         });
 
@@ -258,7 +333,6 @@ export const Hero: React.FC = () => {
         });
         geo.translate(0, 0, -depth);
 
-        /* map the portrait across the whole plate (cover-fit at 16:9) */
         const pos = geo.attributes.position;
         const uv = geo.attributes.uv;
         const imgAspect = 16 / 9;
@@ -267,7 +341,6 @@ export const Hero: React.FC = () => {
         let sy = 1;
         if (plateAspect > imgAspect) sy = imgAspect / plateAspect;
         else sx = plateAspect / imgAspect;
-        // slide the visible window so the subject stays centred when the plate is narrower than 16:9
         const shift = sx < 1 ? Math.min(0.5, Math.max(0, (SUBJECT_X - 0.5) / (1 - sx))) : 0;
         for (let i = 0; i < pos.count; i++) {
           const u = (pos.getX(i) / plateW + 0.5) * sx + (1 - sx) / 2 + shift * (1 - sx);
@@ -304,7 +377,7 @@ export const Hero: React.FC = () => {
           mat,
           center,
           dir,
-          spin: previous[idx]?.spin ?? spin, // keep tumble stable across rebuilds
+          spin: previous[idx]?.spin ?? spin,
           lift: previous[idx]?.lift ?? 0,
           phase: idx * 1.37,
           x: previous[idx]?.x ?? { position: 0, velocity: 0 },
@@ -315,7 +388,6 @@ export const Hero: React.FC = () => {
       });
     };
 
-    /* ── sizing: plate matches the CSS layout box 1:1 ── */
     let layout = plateLayout(1, 1);
     const resize = () => {
       const w = section.clientWidth;
@@ -355,7 +427,6 @@ export const Hero: React.FC = () => {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(section);
 
-    /* ── pointer: hover tilt, hover lift, shard dragging ── */
     const ndc = new THREE.Vector2(0, 0);
     const raycaster = new THREE.Raycaster();
     const dragPlane = new THREE.Plane();
@@ -391,7 +462,7 @@ export const Hero: React.FC = () => {
     const release = () => {
       if (dragIndex < 0) return;
       const s = shards[dragIndex];
-      s.targetX = 0; // spring back home
+      s.targetX = 0;
       s.targetY = 0;
       dragIndex = -1;
       section.classList.remove('shard-dragging');
@@ -434,7 +505,6 @@ export const Hero: React.FC = () => {
     section.addEventListener('lostpointercapture', release);
     window.addEventListener('blur', release);
 
-    /* ── render loop ── */
     const tilt = { x: 0, y: 0 };
     let hoverIndex = -1;
     let scrollSmooth = 0;
@@ -460,23 +530,20 @@ export const Hero: React.FC = () => {
       const time = nowMs / 1000;
       const damp = (k: number) => 1 - Math.exp(-k * dt);
 
-      /* tilt plate toward the cursor (stronger while dragging) */
       const dragging = dragIndex >= 0;
       const wantX = dragging ? tilt.x : hovering && !reduceMotion ? -ndc.y * THREE.MathUtils.degToRad(5.5) : 0;
       const wantY = dragging ? tilt.y : hovering && !reduceMotion ? ndc.x * THREE.MathUtils.degToRad(7) : 0;
       tilt.x += (wantX - tilt.x) * damp(5);
       tilt.y += (wantY - tilt.y) * damp(5);
 
-      /* scroll progress 0..1 → shards fly apart as the hero leaves the viewport */
       const rect = section.getBoundingClientRect();
       const scrollTarget = THREE.MathUtils.clamp(-rect.top / (rect.height * 0.8), 0, 1);
       scrollSmooth += (scrollTarget - scrollSmooth) * damp(8);
-      const sp = scrollSmooth * scrollSmooth * (3 - 2 * scrollSmooth); // smoothstep
+      const sp = scrollSmooth * scrollSmooth * (3 - 2 * scrollSmooth);
 
       plate.rotation.set(tilt.x, tilt.y, 0);
       plate.updateMatrixWorld(true);
 
-      /* hover: find the shard under the cursor and light it */
       hoverIndex = -1;
       if (hovering && !coarse && sp < 0.05) {
         raycaster.setFromCamera(ndc, camera);
@@ -488,7 +555,6 @@ export const Hero: React.FC = () => {
       }
       cursorLight.intensity += ((hoverIndex >= 0 || dragIndex >= 0 ? 1.4 : 0) - cursorLight.intensity) * damp(6);
 
-      /* idle: rebuild geometry periodically so the central crack breathes */
       idleClock += dt;
       const displaced = shards.some((s) => s.x.position !== 0 || s.y.position !== 0);
       if (!reduceMotion && dragIndex < 0 && !displaced && idleClock > 0.25 && sp < 0.02) {
@@ -515,10 +581,9 @@ export const Hero: React.FC = () => {
           s.spin.z * sp + s.x.position * 0.025
         );
         s.mat.iridescence = 0.55;
-        s.mat.emissiveIntensity = (textureReady ? 0.92 : 0) * (1 - sp * 0.5) + s.lift * 0.08;
+        s.mat.emissiveIntensity = (textureReady ? 0.96 : 0) * (1 - sp * 0.5) + s.lift * 0.08;
       });
 
-      /* copy follows the plate tilt so text feels attached to the glass */
       const copy = copyRef.current;
       if (copy) {
         copy.style.transform = `perspective(1400px) rotateX(${(-tilt.x * 180) / Math.PI}deg) rotateY(${
@@ -569,30 +634,30 @@ export const Hero: React.FC = () => {
         className="relative w-full h-[100svh] min-h-[640px] overflow-hidden"
         style={{ touchAction: 'pan-y' }}
       >
-        {/* No-WebGL fallback: flat glass card with the same portrait */}
+        {/* No-WebGL fallback: flat glass card with right-aligned portrait */}
         {useFallback && (
           <div
-            className="absolute rounded-[28px] overflow-hidden border border-white/10 shadow-glass"
+            className="absolute rounded-[28px] overflow-hidden border border-white/10 shadow-glass bg-[#070709]"
             style={
               mobile
                 ? { left: 'clamp(16px, 5%, 22px)', right: 'clamp(16px, 5%, 22px)', top: 'max(8.5%, 84px)', height: '50%' }
                 : { left: '5.5%', right: '5.5%', top: 'max(8.5%, 96px)', bottom: '8.5%' }
             }
           >
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(225,29,45,0.85),transparent_65%)]" />
             <img
               src={IMG_HERO_RED}
               alt={HERO.imageAlt}
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ objectPosition: HERO.imagePosition }}
+              className="absolute right-[6%] bottom-0 h-[94%] w-auto object-contain object-bottom"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050507]/80 via-[#050507]/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#050507]/95 via-[#050507]/50 to-transparent" />
           </div>
         )}
 
         {/* WebGL mount */}
         <div ref={stageRef} className="absolute inset-0 touch-pan-y" aria-hidden="true" />
 
-        {/* Copy layer (positioned over the glass plate by the resize handler) */}
+        {/* Copy layer (positioned on left side over the dark area of the glass plate) */}
         <div
           ref={copyRef}
           className="absolute flex items-center max-md:items-end will-change-transform pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
@@ -604,12 +669,12 @@ export const Hero: React.FC = () => {
               : { transformOrigin: '50% 50%' }
           }
         >
-          <div className="pl-[6%] pr-6 max-w-[min(44rem,92%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
+          <div className="pl-[6%] pr-6 max-w-[min(36rem,56%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
             <div data-hero-copy className="flex flex-col gap-2 sm:gap-3.5">
               <span className="text-[#ff2a3b] font-bold uppercase text-[11px] sm:text-xs md:text-sm tracking-[0.25em]">
                 {HERO.eyebrow}
               </span>
-              <h1 className="text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight leading-[0.88] uppercase drop-shadow-md">
+              <h1 className="text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.88] uppercase drop-shadow-md">
                 {HERO.headline}
               </h1>
               <div className="flex items-center gap-2 sm:gap-3 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl uppercase tracking-wider mt-0.5">
@@ -617,7 +682,7 @@ export const Hero: React.FC = () => {
                 <span className="text-[#ff2a3b] font-bold">/</span>
                 <span>{HERO.roles[1]}</span>
               </div>
-              <p className="text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg font-normal tracking-wide mt-1">
+              <p className="text-gray-300 text-xs sm:text-sm md:text-base font-normal tracking-wide mt-1">
                 {HERO.tagline}
               </p>
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-3 sm:mt-6">
