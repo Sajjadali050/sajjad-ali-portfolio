@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -17,6 +17,38 @@ export const HangingPhoto: React.FC = () => {
   const rigRef = useRef<HTMLDivElement>(null);
   const swingRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
+  const [cleanPortrait, setCleanPortrait] = useState<string>(ABOUT.portrait);
+
+  useEffect(() => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const off = document.createElement('canvas');
+        off.width = img.naturalWidth;
+        off.height = img.naturalHeight;
+        const octx = off.getContext('2d');
+        if (!octx) return;
+        octx.drawImage(img, 0, 0);
+        const imgData = octx.getImageData(0, 0, off.width, off.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+          if (a > 0 && a < 245 && r > 170 && g > 170 && b > 170) {
+            d[i + 3] = Math.max(0, a - 140);
+            d[i] = 45;
+            d[i + 1] = 10;
+            d[i + 2] = 15;
+          }
+        }
+        octx.putImageData(imgData, 0, 0);
+        setCleanPortrait(off.toDataURL('image/png'));
+      } catch {
+        setCleanPortrait(ABOUT.portrait);
+      }
+    };
+    img.src = ABOUT.portrait;
+  }, []);
 
   useEffect(() => {
     const rig = rigRef.current;
@@ -141,14 +173,18 @@ export const HangingPhoto: React.FC = () => {
         <div className="hang-frame glow-frame">
           <span className="hang-ring hang-ring-l" aria-hidden="true" />
           <span className="hang-ring hang-ring-r" aria-hidden="true" />
-          <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-black/40 ring-1 ring-white/15">
+          <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#0a0608] ring-1 ring-white/15">
+            <div
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(195,22,36,0.55),rgba(10,6,8,0.95)_72%)] pointer-events-none"
+              aria-hidden="true"
+            />
             <img
-              src={ABOUT.portrait}
+              src={cleanPortrait}
               alt={ABOUT.portraitAlt}
               draggable={false}
-              className="w-full h-full object-cover object-top transition-all duration-700 select-none"
+              className="relative w-full h-full object-cover object-top transition-all duration-700 select-none drop-shadow-[0_8px_22px_rgba(220,38,38,0.45)]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
             <div className="hang-glare" aria-hidden="true" />
             <div className="absolute bottom-3 left-3 right-3 text-center">
               <span className="text-white text-base md:text-xl font-black uppercase tracking-wider block">
