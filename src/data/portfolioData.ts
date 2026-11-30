@@ -1,28 +1,28 @@
 /**
- * ╔══════════════════════════════════════════════════════════════╗
- * ║  SAJJAD ALI - PROCUREMENT PORTFOLIO DATA                     ║
- * ╚══════════════════════════════════════════════════════════════╝
+- ╔══════════════════════════════════════════════════════════════╗
+- ║  SAJJAD ALI - PROCUREMENT PORTFOLIO DATA                     ║
+- ╚══════════════════════════════════════════════════════════════╝
  */
 
 /* ───────────── 1. BASIC INFO ───────────── */
 export const SITE = {
   name: 'SAJJAD ALI',
-  pageTitle: 'Sajjad Ali – Procurement Officer',
-  role: 'Procurement Officer',
+  pageTitle: 'Sajjad Ali – Procurement Officer | Document Control',
+  role: 'Procurement Officer | Document Control',
   email: 'sajjad.ali.procurement@gmail.com',
   phone: '966542475245',
   whatsappMessage: 'Hi Sajjad, I visited your portfolio and would like to connect regarding Procurement opportunities.',
   available: true,
-  cvUrl: 'https://drive.google.com/file/d/1lGy8nhXa-wkG7Y8XlKsvngVwPeJWNmWS/view?usp=drivesdk',
-  businessCardUrl: 'https://drive.google.com/file/d/1-DgiBlf9JHkGFjpOtMyysha99J2KfkSx/view?usp=sharing',
+  cvUrl: 'https://drive.google.com/file/d/1ZXikLjRpyNT0laoCoeaTP5tdAWByDx6v/view?usp=drivesdk',
+  businessCardUrl: 'https://drive.google.com/file/d/18Q6slqPb29-Q0b8bLRIT4wRtdvz6kTUl/view?usp=drivesdk',
 };
 
 /* ───────────── 2. HERO (top of page) ───────────── */
 export const HERO = {
   eyebrow: 'RIYADH, SAUDI ARABIA • PROCUREMENT OFFICER',
   headline: 'SAJJAD ALI',
-  roles: ['PROCUREMENT OFFICER', 'ODOO ERP & EXCEL'] as [string, string],
-  tagline: 'Procurement professional with hands-on experience in RFQs, purchase orders, supplier coordination, material tracking, and procurement documentation using Odoo ERP and Microsoft Excel.',
+  roles: ['PROCUREMENT OFFICER', 'DOCUMENT CONTROL'] as [string, string],
+  tagline: 'Procurement Officer with hands-on experience in RFQs, PR & PO tracking, price comparison sheets, material reconciliation, and procurement documentation using Odoo ERP and Microsoft Excel.',
   primaryButton: 'EXPLORE PROJECTS',
   secondaryButton: 'Get In Touch',
   image: 'https://i.postimg.cc/j22FhPZp/new.png',
@@ -32,7 +32,7 @@ export const HERO = {
 
 /* ───────────── 3. LOADING SCREEN ───────────── */
 export const LOADER = {
-  statement: 'STREAMLINING MEGA-PROJECT SUPPLY CHAINS & PROCUREMENT',
+  statement: 'STREAMLINING MEGA-PROJECT PROCUREMENT & DOCUMENT CONTROL',
   redWords: ['MEGA-PROJECT', 'PROCUREMENT'],
 };
 
@@ -41,9 +41,9 @@ export const ABOUT = {
   eyebrow: 'Procurement-minded · Systems-focused',
   portrait: 'https://i.postimg.cc/bY9WfY7Z/ide.png',
   portraitAlt: 'Sajjad Ali Full Portrait',
-  portraitCaption: 'Procurement Officer',
+  portraitCaption: 'Procurement Officer | Document Control',
   paragraphs: [
-    'Based in Riyadh, Saudi Arabia, I am a Procurement Officer working on the Banan City Mega Project (Residential & Infrastructure Development by TMG & NHC, supervised by ZFP, Project No: J23-05900) since Sep 19, 2026. Experienced in procurement operations, RFQ management, purchase orders, supplier coordination, and material tracking using Odoo ERP and Microsoft Excel.',
+    'Based in Riyadh, Saudi Arabia, I am a Procurement Officer working on the Banan City Mega Project (Residential & Infrastructure Development by TMG & NHC, supervised by ZFP, Project No: J23-05900) since Sep 19, 2026. Experienced in procurement operations, RFQ creation, PR & PO tracking, price comparison sheets, and material reconciliation using Odoo ERP and Microsoft Excel.',
     'My previous experience as a Document Controller at Administrative Business Pattern Co. (Sep 2024 – Jul 2026) strengthened my skills in office document management, revision control, record organization, and digital archiving supporting efficient operations.',
   ],
   technologies: [
@@ -54,10 +54,10 @@ export const ABOUT = {
     'MS Outlook',
     'PDF Editing & Merging',
     'Document Control',
-    'RFQ & PO Management',
+    'PR & PO Tracking',
   ],
   focus: [
-    'Vendor Comparative Statements (CS)',
+    'Price Comparison Sheets (CS)',
     'Material & Inventory Reconciliation',
     'P2P (Procure-to-Pay) Workflow',
     'Digital Archiving & ISO Registers',
@@ -68,8 +68,8 @@ export const ABOUT = {
 export const SOCIALS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sajjad-ali-880a03338' },
   { id: 'twitter', label: 'X (Twitter)', href: 'https://x.com/Sajjad_Procure' },
-  { id: 'cv', label: 'Download CV (PDF)', href: 'https://drive.google.com/file/d/1lGy8nhXa-wkG7Y8XlKsvngVwPeJWNmWS/view?usp=drivesdk' },
-  { id: 'card', label: 'Business Card', href: 'https://drive.google.com/file/d/1-DgiBlf9JHkGFjpOtMyysha99J2KfkSx/view?usp=sharing' },
+  { id: 'cv', label: 'Download CV (PDF)', href: 'https://drive.google.com/file/d/1ZXikLjRpyNT0laoCoeaTP5tdAWByDx6v/view?usp=drivesdk' },
+  { id: 'card', label: 'Business Card', href: 'https://drive.google.com/file/d/18Q6slqPb29-Q0b8bLRIT4wRtdvz6kTUl/view?usp=drivesdk' },
 ] as const;
 
 /* ───────────── 6. TECHNICAL SKILLS (with your exact Drive sample links) ───────────── */
@@ -99,8 +99,8 @@ export const SKILL_CARDS: { name: string; category: string; level: string; drive
     driveUrl: 'https://drive.google.com/file/d/1cEVFnmQYM371oIYJmT27zLoi2fvEw2Rq/view?usp=sharing',
   },
   {
-    name: 'Supplier Coordination',
-    category: 'MS Outlook vendor correspondence, RFQs & Comparative Sheets.',
+    name: 'PR & PO Tracking',
+    category: 'Internal & quotation correspondence, RFQs & Price Comparison Sheets.',
     level: 'Proficient',
     driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
   },
@@ -121,7 +121,7 @@ export const TECH_STACK: string[] = [
   'MS Outlook',
   'PDF Editing',
   'Document Control',
-  'Supplier CS',
+  'Price Comparison CS',
   'Windows 11',
 ];
 
@@ -162,7 +162,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     category: 'MEGA PROJECT',
     driveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
     liveUrl: 'https://drive.google.com/file/d/1fYXKgpBExFu-o0Jn7nFdnM8Z-Ih1s4qx/view?usp=sharing',
-    description: 'Purchase Requisition (PR) tracking log for Homes Banan, Purchase Order (PO) monitoring system via Odoo, and supplier payment status & delivery follow-up.',
+    description: 'Purchase Requisition (PR) tracking log for Homes Banan, Purchase Order (PO) monitoring system via Odoo, and payment request documentation & delivery tracking.',
     tags: ['Odoo ERP', 'TMG & NHC', 'PR & PO'],
   },
   {
@@ -190,13 +190,13 @@ export const PORTFOLIO_PROJECTS: Project[] = [
   {
     id: 'vendor-comparative-cs',
     kind: 'software',
-    title: 'Vendor Comparative CS',
-    subtitle: 'Multi-Vendor Bid Evaluation • 7.99% Cost Savings',
+    title: 'Price Comparison CS',
+    subtitle: 'Multi-Quotation Bid Evaluation • 7.99% Cost Savings',
     category: 'SYSTEM & ANALYTICS',
     driveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
     liveUrl: 'https://drive.google.com/file/d/1cqBXlTmC2XIiamaA2zbGZG0R9081lnyJ/view?usp=sharing',
-    description: 'Side-by-side supplier comparison sheet evaluating unit prices, 15% VAT totals, and delivery timelines — achieving 1,640 SAR (7.99%) savings.',
-    tags: ['Supplier CS', 'Cost Saving', 'RFQ Matrix'],
+    description: 'Side-by-side quotation comparison sheet evaluating unit prices, 15% VAT totals, and delivery timelines — achieving 1,640 SAR (7.99%) savings.',
+    tags: ['Price Comparison', 'Cost Saving', 'RFQ Matrix'],
   },
   {
     id: 'office-document-control',
@@ -223,7 +223,7 @@ export const SERVICES_PRICING = [
   },
   {
     id: 'service-2',
-    title: 'Vendor Comparative Statement (CS) — UPVC Pipes & Fittings',
+    title: 'Price Comparison Statement (CS) — UPVC Pipes & Fittings',
     priceLabel: '7.99% SAVED',
     price: 'OPEN SAMPLE ↗',
     featured: false,
@@ -255,7 +255,7 @@ export const SERVICES_PRICING = [
   },
   {
     id: 'service-6',
-    title: 'PR & Supplier Payment Request Documentation Sample',
+    title: 'PR & Payment Request Documentation Sample',
     priceLabel: 'MS OFFICE & PDF',
     price: 'OPEN SAMPLE ↗',
     featured: false,
@@ -278,7 +278,7 @@ export const EXPERIENCE_ITEMS = [
     role: 'Procurement Officer',
     company: 'Scientific Systems Construction Company (SSCC) – Riyadh, Saudi Arabia',
     description:
-      'Project: Banan City Mega Project (TMG & NHC) | ZFP Project No: J23-05900. Managing RFQs, purchase orders, and procurement workflows via Odoo ERP; coordinating with suppliers on quotations & delivery schedules; monitoring Homes Banan, Fanar & BV.4 materials; and preparing Excel trackers & vendor comparison sheets.',
+      'Project: Banan City Mega Project (TMG & NHC) | ZFP Project No: J23-05900. Managing RFQs, purchase orders, and procurement workflows via Odoo ERP; preparing Excel price comparison sheets; tracking received vs. pending materials across Homes Banan, Fanar & BV.4 zones; and preparing payment request documentation.',
     featured: true,
     driveUrl: '',
     linkLabel: '',
